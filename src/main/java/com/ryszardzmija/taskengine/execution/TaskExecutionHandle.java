@@ -33,9 +33,18 @@ public interface TaskExecutionHandle<T, E> {
     boolean isFailed();
 
     /**
+     * Checks whether the task execution was canceled.
+     * @return whether the task execution was canceled
+     */
+    boolean isCanceled();
+
+    /**
      * Retrieves the result produced by the task. Blocks until
      * execution completes or is terminated.
-     * @return result of the task
+     * @return result produced by the task
+     * @throws InterruptedException if the current thread is interrupted
+     * @throws ExecutionException if the task execution threw an exception
+     * @throws CancellationException if the task execution was canceled
      */
-    Result<T, E> get();
+    Result<T, E> get() throws InterruptedException;
 }
