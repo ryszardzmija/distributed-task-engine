@@ -4,8 +4,12 @@ import com.ryszardzmija.taskengine.common.Result;
 
 import java.util.Objects;
 
-// TODO: Document that this class attempts to store the result and update the state
-// TODO: even if the current thread is interrupted.
+/**
+ * Stores the state of the task in a shared container. Its methods attempt to store
+ * the specified state in the shared container even if the current thread is interrupted.
+ * @param <T> type of the result produced by the task
+ * @param <E> type of the failure produced by the task
+ */
 public class TaskExecutionStateUpdater<T, E> {
     private final TaskExecutionStateContainer<T, E> container;
     private final TaskCompletionSynchronization synchronization;
@@ -63,6 +67,10 @@ public class TaskExecutionStateUpdater<T, E> {
         }
     }
 
+    /**
+     * Marks the status of the task as canceled and signals to any threads waiting
+     * for task completion.
+     */
     public void markCanceled() {
         synchronization.getLock().lock();
 

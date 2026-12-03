@@ -1,6 +1,8 @@
 package com.ryszardzmija.taskengine.execution;
 
-// TODO: Document the meaning of the exception.
+/**
+ * Thrown to indicate that the task execution was canceled before it completed.
+ */
 public class CancellationException extends RuntimeException {
     public CancellationException() {
         super();
